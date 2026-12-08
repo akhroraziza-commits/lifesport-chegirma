@@ -64,7 +64,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function draw(){
  const q=$('q').value.trim().toLowerCase(),br=$('br').value,fl=$('fl').value,so=$('so').value;
  let L=P.filter(p=>(cat==='Hammasi'||p.c===cat)&&(!br||p.b===br)&&(!fl||p.f.includes(fl))&&(!q||(p.b+' '+p.n+' '+p.bc).toLowerCase().includes(q)));
- const S={d:(a,b)=>b.d-a.d||a.p-b.p,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,b:(a,b)=>a.b.localeCompare(b.b)||a.n.localeCompare(b.n)};L.sort(S[so]);
+ const S={d:(a,b)=>(!!b.i-!!a.i)||b.d-a.d||a.p-b.p,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,b:(a,b)=>a.b.localeCompare(b.b)||a.n.localeCompare(b.n)};L.sort(S[so]);
  $('cnt').textContent=L.length+' ta tovar';
  $('g').innerHTML=L.length?L.map(p=>{
   const where=p.f.length?p.f.join(', '):'';
